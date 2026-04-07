@@ -1,0 +1,50 @@
+1
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+import pandas as pds
+dataframe = pds.read_csv('https://raw.githubusercontent.com/chihleebobo/0511/main/data.csv')
+print(dataframe.head())
+
+2
+print(dataframe.isnull().values.sum())
+print("總共有多少筆資料:", dataframe.shape)
+print("這些資料的直行(欄位)名稱分別為:", dataframe.keys())
+print("這些資料之第一筆資料為:", dataframe.iloc[0,:])
+print("這些資料之第一筆資料之輸出為:",dataframe['Weight'][0])
+
+3
+import matplotlib.pyplot as plot
+plot.scatter(dataframe.Height, dataframe.Weight,  color='green')
+plot.xlabel("Height")
+plot.ylabel("Weight")
+plot.show()
+
+4
+x = dataframe.drop('Weight', axis=1)
+#print("x:", x)
+y = dataframe['Weight']
+#print("y:", y)
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=15) #random_state隨機條件
+print("原始資料庫的維度分別是:", dataframe.shape)
+print("原始資料庫的訓練集維度是:", x_train.shape)
+print("原始資料庫的測試集維度是:", x_test.shape)
+
+5
+model0316 = LinearRegression()
+model0316.fit(x_train, y_train)
+print ('係數_Coefficients: ', model0316.coef_)
+print ('截距_Intercept: ',model0316.intercept_)
+
+6
+predict_0316 = model0316.predict(x_test)
+score0316 = mean_squared_error(predict_0316, y_test)
+print("Mean_Square_Error:", score0316)
+
+7
+import matplotlib.pyplot as plot
+plot.scatter(x, y,  color='green')
+plot.plot(x_test, predict_0316, color="purple")
+plot.xlabel("Height")
+plot.ylabel("Weight")
+plot.show()
